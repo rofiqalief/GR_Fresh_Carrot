@@ -144,7 +144,7 @@ export default function Navbar() {
         {/* 3. TOMBOL CTA DI KANAN */}
         <div className="hidden md:flex items-center">
           <a
-            href={`https://wa.me/${6287716704421}?text=Halo%20Golden%20Roots,%20saya%20tertarik%20dengan%20pasokan%20wortel%20segar.`}
+            href={`https://wa.me/${6282276441587}?text=Halo%20Golden%20Roots,%20saya%20tertarik%20dengan%20pasokan%20wortel%20segar.`}
             target="_blank"
             rel="noreferrer"
             className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md transition-all duration-300 hover:scale-105 flex items-center gap-1.5"
@@ -202,7 +202,7 @@ export default function Navbar() {
               </nav>
               <div className="pt-2 border-t border-gray-100">
                 <a
-                  href={`https://wa.me/${company.phone}?text=Halo%20Golden%20Roots,%20saya%20tertarik%20dengan%20pasokan%20wortel%20segar.`}
+                  href={`https://wa.me/${6282276441587}?text=Halo%20Golden%20Roots,%20saya%20tertarik%20dengan%20pasokan%20wortel%20segar.`}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-xl flex items-center justify-center gap-2 shadow"

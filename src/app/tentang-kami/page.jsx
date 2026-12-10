@@ -43,10 +43,10 @@ export default function AboutPage() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-emerald-800 text-white p-5 rounded-2xl space-y-2 shadow-sm">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
-            <Target className="w-4 h-4" /> Visi Perusahaan
+            <Target className="w-4 h-4" /> Visi
           </div>
           <p className="text-xs md:text-sm text-emerald-50 leading-relaxed">
-            Menjadi pelopor rantai pasok hortikultura segar unggulan dari daerah Magelang yang dikenal atas konsistensi mutu, kebersihan, dan kontribusi terhadap kesejahteraan petani lokal.
+            Menjadi perusahaan perdagangan dan distribusi hortikultura terdepan yang memiliki daya saing nasional, unggul dalam kualitas, kuat dalam jaringan kemitraan, serta berperan dalam membangun rantai pasok pangan yang berkualitas dan berkelanjutan.
           </p>
         </div>
 

@@ -9,7 +9,7 @@ export default function WhatsAppFloat() {
   const dragRef = useRef(null);
   const draggedRef = useRef(false);
 
-  const phone = "6287716704421";
+  const phone = "6282276441587";
 
   const openWhatsApp = () => {
     window.open(

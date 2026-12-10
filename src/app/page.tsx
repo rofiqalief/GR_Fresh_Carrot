@@ -6,6 +6,7 @@ import { Bebas_Neue, Plus_Jakarta_Sans } from 'next/font/google';
 import { ShieldCheck, Truck, Sprout, Target, Heart, Leaf, Package, Eye, Zap, Sparkles, CheckCircle2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import db from '@/data/database.json';
+import ProsesSection from '@/components/ProsesSection';
 
 const bebasNeue = Bebas_Neue({
   subsets: ['latin'],
@@ -61,41 +62,44 @@ export default function HomePage() {
     <div className="w-full flex flex-col bg-white">
       <Navbar />
 
-      {/* ================= SECTION 1: BERANDA (HERO) ================= */}
-      <section 
+     {/* ================= SECTION 1: BERANDA (HERO VIDEO + BOTTOM-LEFT 2-LINE HEADLINE + DARK SHADOW) ================= */}
+      <section
         id="beranda"
-        className="relative w-full h-screen flex flex-col justify-between overflow-hidden bg-cover bg-center bg-no-repeat pt-16 md:pt-20"
-        style={{ backgroundImage: `url('/images/OriginalLandingPage.jpeg')` }}
+        className="relative w-full h-screen min-h-[680px] flex flex-col justify-end overflow-hidden pt-20 md:pt-24 bg-emerald-950"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/85 -z-0"></div>
+        {/* Background Video */}
+        <video
+          src="/video/OpeningVideo.mp4"
+          poster="/images/OriginalLandingPage.jpeg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover object-center z-0"
+        />
 
-        <div className="relative z-10 my-auto px-6 sm:px-12 md:px-16 text-left md:text-center max-w-5xl mx-auto space-y-6">
-          <h1 className={`${bebasNeue.className} text-5xl sm:text-7xl lg:text-9xl tracking-wide leading-none text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.95)] animate-cinematic`}>
-            FRESH FROM FARM,<br />
-            <span className="text-amber-400 drop-shadow-[0_8px_30px_rgba(0,0,0,0.95)]">GOOD FOR YOU.</span>
-          </h1>
+        {/* Overlay atas tipis + shadow bawah hitam */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10 pointer-events-none" />
 
-          <p className="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-0 md:mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] animate-cinematic-delayed">
-            Penyedia wortel segar pilihan kualitas terbaik. Menjaga rantai pasok higienis langsung dari ladang subur pegunungan untuk kebutuhan harian maupun bisnis Anda.
-          </p>
-        </div>
+        {/* Blok Headline (2 Baris) + Deskripsi di Pojok Kiri Bawah */}
+        <div className="relative z-20 w-full pl-6 sm:pl-10 lg:pl-14 pr-20 sm:pr-24 pb-8 sm:pb-12">
+          <div className="text-left space-y-3 sm:space-y-4 animate-cinematic">
+            <h1
+              className={`${bebasNeue.className} text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5rem] tracking-wide leading-[0.98] drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]`}
+            >
+              <span className="text-white block sm:whitespace-nowrap">
+                GROWING BEYOND BOUNDARIES,
+              </span>
+              <span className="text-amber-400 block sm:whitespace-nowrap mt-1">
+                DELIVERING QUALITY AND TRUST.
+              </span>
+            </h1>
 
-        <div className="relative z-10 w-full px-4 sm:px-8 md:px-12 pb-8 pt-4 bg-gradient-to-t from-black/95 via-black/40 to-transparent">
-          <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-white text-xs sm:text-sm font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            <div className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 cursor-default">
-              <span className="text-base">🌿</span>
-              <span>100% Mutu Alami</span>
-            </div>
-            <span className="hidden sm:inline text-white/40">|</span>
-            <div className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 cursor-default">
-              <span className="text-base">🚜</span>
-              <span>Direct From Farm</span>
-            </div>
-            <span className="hidden sm:inline text-white/40">|</span>
-            <div className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 cursor-default">
-              <span className="text-base">🤝</span>
-              <span>Kemitraan Petani</span>
-            </div>
+            <p className="max-w-xl text-xs sm:text-sm md:text-base text-white/95 font-medium leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] animate-cinematic-delayed">
+              Penyedia wortel segar pilihan kualitas terbaik. Menjaga rantai pasok higienis langsung dari ladang subur pegunungan untuk kebutuhan harian maupun bisnis Anda.
+            </p>
           </div>
         </div>
       </section>
@@ -116,29 +120,15 @@ export default function HomePage() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl tracking-tight leading-tight bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-600 bg-clip-text text-transparent" style={{ fontWeight: 900 }}>
-              Dari Lereng Subur Muntilan
+              Standar Mutu Hortikultura dari Medan
             </h2>
 
             {/* Abstrak Perusahaan (2 Paragraf) */}
             <div className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium bg-emerald-50/50 border border-emerald-100/60 p-4 rounded-2xl shadow-xs space-y-2 text-left w-full">
               <p>
-                GR Fresh Carrot merupakan usaha yang bergerak
-                di bidang pertanian dan penyediaan wortel segar.
-                Berbasis di Muntilan, Magelang, Jawa Tengah,
-                kami menghadirkan hasil pertanian berkualitas
-                yang dipanen dari lahan pertanian dan diproses
-                dengan memperhatikan kebersihan, kesegaran,
-                serta kualitas produk.
-              </p>
+                GR Fresh Carrot merupakan usaha distribusi hortikultura yang berfokus pada penyediaan wortel Berastagi berkualitas unggulan. Berbasis operasional di Medan, Sumatra Utara, kami menghadirkan hasil panen terbaik langsung dari sentra pertanian dataran tinggi yang diproses dengan standar ketat pada kebersihan, kesegaran, dan mutu produk.              </p>
               <p>
-                Dengan menjaga kualitas dari proses hingga
-                produk sampai kepada pelanggan, GR Fresh Carrot
-                berkomitmen menyediakan wortel segar yang dapat
-                diandalkan untuk berbagai kebutuhan. Produk kami
-                juga telah menjangkau pelanggan di berbagai
-                daerah sebagai bagian dari upaya memberikan
-                hasil pertanian yang segar dan berkualitas.
-              </p>
+                Kami mengutamakan fleksibilitas dalam skema penawaran produk maupun kerja sama sesuai kebutuhan mitra bisnis, serta berkomitmen terus memperkuat kapasitas pasokan, sistem logistik, dan jaringan kemitraan guna menjangkau pasar yang lebih luas.              </p>
             </div>
 
             {/* Grid 3 Statistik Utama (Berderet ke Bawah & Ukuran Kompak - Rata Tengah di HP) */}
@@ -209,7 +199,7 @@ export default function HomePage() {
 
               {/* 4. Badge Hijau Aksen */}
               <div className="absolute top-40 right-4 sm:right-8 w-36 sm:w-40 bg-emerald-900 text-white p-3.5 rounded-2xl shadow-xl z-40 flex flex-col justify-center space-y-1 border-4 border-white">
-                <span className="text-xl">🌿</span>
+                
                 <p className="font-bold text-[11px] sm:text-xs tracking-tight leading-snug">Kesegaran Alami Pegunungan</p>
               </div>
 
@@ -218,42 +208,58 @@ export default function HomePage() {
 
           {/* KOLOM KANAN: Visi & Misi */}
           <div className="lg:col-span-3 space-y-6 text-left">
-            <div className="space-y-2">
-              <h3 className="text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-amber-600 via-orange-500 to-amber-500 bg-clip-text text-transparent" style={{ fontWeight: 900 }}>
-                Visi 
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
-                Menjadi pelopor rantai pasok hortikultura segar unggulan dari daerah Magelang yang dikenal atas konsistensi mutu, kebersihan, dan kontribusi terhadap kesejahteraan petani lokal.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-amber-600 via-orange-500 to-amber-500 bg-clip-text text-transparent" style={{ fontWeight: 900 }}>
-                Misi
-              </h3>
-              <div className="bg-white border border-gray-100 p-5 rounded-2xl shadow-sm space-y-3">
-                <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                    Menyediakan wortel segar berkualitas tinggi secara konsisten dan tepat waktu untuk memenuhi kebutuhan pasar harian maupun mitra bisnis.
-                  </p>
-                </div>
+  <div className="space-y-2">
+    <h3 className="text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-amber-600 via-orange-500 to-amber-500 bg-clip-text text-transparent" style={{ fontWeight: 900 }}>
+      Visi 
+    </h3>
+    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
+      Menjadi perusahaan perdagangan dan distribusi hortikultura terdepan yang memiliki daya saing nasional, unggul dalam kualitas, kuat dalam jaringan kemitraan, serta berperan dalam membangun rantai pasok pangan yang berkualitas dan berkelanjutan.
+    </p>
+  </div>
+  <div className="space-y-3">
+    <h3 className="text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-amber-600 via-orange-500 to-amber-500 bg-clip-text text-transparent" style={{ fontWeight: 900 }}>
+      Misi
+    </h3>
+    <div className="bg-white border border-gray-100 p-5 rounded-2xl shadow-sm space-y-3">
+      
+      <div className="flex items-start gap-3">
+        <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <strong className="text-gray-900">Menjaga Kualitas Produk:</strong> Menyediakan produk hortikultura yang segar dan berkualitas melalui proses pemilihan serta pengendalian kualitas yang baik.
+        </p>
+      </div>
 
-                <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                    Menerapkan standar sortasi, pembersihan, dan pengemasan yang higienis guna menjaga mutu kesegaran alami.
-                  </p>
-                </div>
+      <div className="flex items-start gap-3">
+        <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <strong className="text-gray-900">Membangun Distribusi yang Konsisten:</strong> Mengembangkan sistem pengadaan, penyimpanan, dan distribusi untuk memastikan ketersediaan produk sesuai kebutuhan pelanggan.
+        </p>
+      </div>
 
-                <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                    Membangun kemitraan jangka panjang yang adil dan memberdayakan kesejahteraan petani lokal Muntilan.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="flex items-start gap-3">
+        <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <strong className="text-gray-900">Memberikan Harga yang Kompetitif:</strong> Menghadirkan produk dengan harga yang kompetitif tanpa mengabaikan kualitas dan kepuasan pelanggan.
+        </p>
+      </div>
+
+      <div className="flex items-start gap-3">
+        <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <strong className="text-gray-900">Memperluas Jaringan Kemitraan:</strong> Membangun hubungan kerja sama jangka panjang dengan petani, pedagang, distributor, serta pelaku usaha di sektor pangan.
+        </p>
+      </div>
+
+      <div className="flex items-start gap-3">
+        <span className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <strong className="text-gray-900">Mengembangkan Usaha Secara Berkelanjutan:</strong> Meningkatkan kapasitas usaha melalui pengelolaan operasional yang efektif, inovasi, dan perluasan jangkauan pasar.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
 
         </div>
       </section>
@@ -280,14 +286,14 @@ export default function HomePage() {
                 </h3>
 
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed text-justify font-medium">
-                  {products[0].desc}
+                  Spesifikasi premium dengan kalibrasi ukuran seragam, kulit mulus, warna jingga cerah alami, serta tingkat kesegaran tinggi. Dirancang untuk memenuhi standar visual dan mutu ketat supermarket, ritel modern, hotel, dan restoran.
                 </p>
               </div>
 
               {/* Gambar Full-Frame Tanpa Celah */}
               <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-gray-100">
                 <Image
-                  src={products[0].image}
+                  src="/images/GA.jpeg"
                   alt="Wortel Grade A"
                   fill
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
@@ -301,7 +307,7 @@ export default function HomePage() {
               {/* Gambar Full-Frame Tanpa Celah */}
               <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-gray-100">
                 <Image
-                  src={products[1].image}
+                  src="/images/GB.jpeg"
                   alt="Wortel Grade B"
                   fill
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
@@ -314,7 +320,7 @@ export default function HomePage() {
                 </h3>
 
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed text-justify font-medium">
-                  {products[1].desc}
+                  Spesifikasi reguler dengan kepadatan daging umbi dan kandungan nutrisi yang tetap optimal serta variasi ukuran terkendali. Efisien dan ekonomis untuk kebutuhan pasokan pasar induk, katering, industri pengolahan pangan, dan dapur komersial.
                 </p>
               </div>
             </div>
@@ -326,7 +332,7 @@ export default function HomePage() {
               </h2>
 
               <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-medium">
-                Dipanen langsung dari lereng subur Muntilan dengan standar sortasi ketat. Kami membagi kualitas pasokan ke dalam dua grade utama untuk memastikan kebutuhan harian maupun bisnis Anda terpenuhi secara optimal dan konsisten.
+                Dipasok dari sentra hortikultura dataran tinggi dengan operasional distribusi berbasis Medan dan standar sortasi terukur. Kami membagi pasokan ke dalam dua grade utama agar kebutuhan ritel, kuliner, maupun industri berjalan konsisten.
               </p>
             </div>
 
@@ -360,10 +366,10 @@ export default function HomePage() {
               {benefits.map((item, idx) => {
                 const isExpanded = expandedCard === idx;
                 const benefitImages = [
-                  "/images/Capsule4.jpg",
-                  "/images/Capsule4.jpg",
-                  "/images/Capsule4.jpg",
-                  "/images/Capsule4.jpg"
+                  "/images/VitaminA.jpg",
+                  "/images/KesehatanJantung.jpg",
+                  "/images/Pencernaan.jpeg",
+                  "/images/NutrisiAlami.jpg"
                 ];
                 
                 return (
@@ -382,8 +388,8 @@ export default function HomePage() {
                         fill
                         className="object-cover object-center transition-transform duration-700 group-hover:scale-110 opacity-75"
                       />
-                      {/* Gradient Overlay agar teks terbaca jelas */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/70 to-transparent"></div>
+                      {/* Gradient Overlay Terbatas di ~48% Bawah Frame */}
+                      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-emerald-950 via-emerald-950/80 to-transparent"></div>
                     </div>
 
                     {/* Konten di Dalam Kartu dengan Animasi Halus */}
@@ -416,120 +422,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= SECTION 5: PROSES KAMI (SEAMLESS FLUSH CARDS, NO GAPS) ================= */}
-      <section id="proses" className="w-full min-h-screen flex flex-col justify-between pt-32 px-0 pb-0 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 relative overflow-hidden text-white">
-        
-        {/* Background Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(52,211,153,0.15),transparent_70%)] pointer-events-none"></div>
+        {/* ================= SECTION 5: ALUR KERJA OPERASIONAL ================= */}
+<ProsesSection />
 
-        {/* 1. HEADER (RATA TENGAH / CENTER) */}
-        <div className="max-w-3xl w-full mx-auto px-4 text-center space-y-4 relative z-10 pt-4">
-
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight" style={{ fontWeight: 900 }}>
-            Dipetik Sepenuh Hati,<br />
-            Hadir Terbaik untuk Anda
-          </h2>
-
-          <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed font-medium">
-            Berawal dari benih pilihan di lahan subur Muntilan, perjalanan setiap wortel dikawal ketat penuh dedikasi agar nutrisi dan kerenyahannya sampai di tangan Anda tanpa kompromi.
-          </p>
-        </div>
-
-        {/* 2. 4 CARDS EDGE-TO-EDGE TANPA CELAH SAMA SEKALI */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 w-full mt-16">
-          {[
-            {
-              step: "1",
-              title: "Pemanenan",
-              desc: "Wortel dipetik langsung dari kebun subur Muntilan pada waktu yang tepat dengan tingkat kematangan optimal.",
-              image: "/images/panenwortel.jpg"
-            },
-            {
-              step: "2",
-              title: "Sortasi & Pembersihan",
-              desc: "Dilakukan pemilihan ukuran, pembersihan dari sisa tanah, dan sortir kualitas secara teliti.",
-              image: "/images/sortirwortel.jpg"
-            },
-            {
-              step: "3",
-              title: "Grading & Packing",
-              desc: "Wortel dikelompokkan ke dalam Grade A & B, lalu dikemas rapi untuk menjaga kesegarannya.",
-              image: "/images/packingwortel.jpg"
-            },
-            {
-              step: "4",
-              title: "Pengiriman",
-              desc: "Pengiriman cepat dan aman langsung menuju tempat atau gudang mitra langganan Anda.",
-              image: "/images/ngirimwortel.jpg"
-            }
-          ].map((item, idx) => {
-            const isUnlocked = idx <= maxUnlocked; // Wajib urut
-            const isSelected = selectedStep === idx;
-            const isDimmed = selectedStep !== null && !isSelected;
-
-            return (
-              <div 
-                key={idx}
-                onClick={() => {
-                  if (isUnlocked) {
-                    setSelectedStep(isSelected ? null : idx);
-                    if (idx === maxUnlocked && maxUnlocked < 3) {
-                      setMaxUnlocked(maxUnlocked + 1);
-                    }
-                  }
-                }}
-                className={`relative h-[420px] sm:h-[480px] rounded-none overflow-hidden shadow-2xl transition-all duration-500 group flex flex-col justify-between p-8 border-0 ${
-                  isUnlocked ? 'cursor-pointer' : 'cursor-not-allowed grayscale opacity-40'
-                } ${
-                  isSelected 
-                    ? 'ring-4 ring-amber-400 inset-0 z-20 brightness-105' 
-                    : isDimmed 
-                      ? 'brightness-[0.4]' // Tanpa scale, murni gelap agar rapat tanpa celah
-                      : isUnlocked 
-                        ? 'hover:brightness-110' 
-                        : 'brightness-50'
-                }`}
-              >
-                {/* Background Image */}
-                <div className="absolute inset-0 z-0">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/30 to-emerald-950/60"></div>
-                </div>
-
-                {/* Top: Angka Putih di atas, Title di bawahnya */}
-                <div className="relative z-20 space-y-1 text-left">
-                  <div className="text-white font-black text-3xl sm:text-4xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                    {item.step}
-                  </div>
-                  <h3 className="font-extrabold text-white text-lg sm:text-xl tracking-tight leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* Center: Paragraf Transisi Tanpa Background (Clean Text) */}
-                <div className="relative z-20 my-auto flex items-center justify-center px-4">
-                  <div className={`transition-all duration-700 ease-in-out overflow-hidden text-center ${
-                    isSelected ? 'max-h-96 opacity-100 translate-y-0' : 'max-h-0 opacity-0 translate-y-12'
-                  }`}>
-                    <p className="text-xs sm:text-sm text-white leading-relaxed font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Spacer bawah */}
-                <div className="relative z-20"></div>
-              </div>
-            );
-          })}
-        </div>
-
-      </section>
 
       {/* ================= FOOTER PROFESIONAL ================= */}
       <footer className="w-full bg-[#f8fafc] border-t border-gray-200 py-12 px-4 sm:px-8 md:px-12 lg:px-16">
@@ -565,7 +460,7 @@ export default function HomePage() {
             <div className="flex items-center gap-2.5 pt-1">
               {/* WhatsApp Icon */}
               <a 
-                href="https://wa.me/6287716704421" 
+                href="https://wa.me/6282276441587" 
                 target="_blank" 
                 rel="noreferrer" 
                 className="w-9 h-9 rounded-xl bg-gray-200/80 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-gray-700 transition-colors shadow-xs"
@@ -597,8 +492,8 @@ export default function HomePage() {
                 className="w-9 h-9 rounded-xl bg-gray-200/80 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-gray-700 transition-colors shadow-xs"
                 title="Threads"
               >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M12.186 24h-.007C5.576 23.978 0 18.553 0 11.968 0 5.383 5.58 0 12.203 0c6.623 0 11.989 5.383 11.996 11.968 0 3.32-1.306 6.333-3.42 8.514l-1.458-1.352c1.844-1.928 2.986-4.529 2.986-7.162 0-5.404-4.407-9.792-9.826-9.792C6.793 1.776 2.404 6.164 2.404 11.568c0 5.405 4.389 9.805 9.798 9.824h.027c2.206 0 4.254-.766 5.882-2.057l1.378 1.488C17.29 23.018 14.863 24 12.186 24zm-.022-7.382c-2.695 0-4.887-2.188-4.887-4.883 0-2.695 2.192-4.883 4.887-4.883 2.695 0 4.887 2.188 4.887 4.883 0 2.695-2.192 4.883-4.887 4.883z"/>
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 192 192" aria-hidden="true">
+                  <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z" />
                 </svg>
               </a>
             </div>
@@ -627,7 +522,7 @@ export default function HomePage() {
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800">Connect</h4>
             <ul className="space-y-2 text-xs text-gray-600">
-              <li><a href="https://wa.me/6287716704421" target="_blank" rel="noreferrer" className="hover:text-emerald-700 transition-colors">Whatsapp</a></li>
+              <li><a href="https://wa.me/6282276441587" target="_blank" rel="noreferrer" className="hover:text-emerald-700 transition-colors">Whatsapp</a></li>
               <li><a href="#" target="_blank" rel="noreferrer" className="hover:text-emerald-700 transition-colors">Facebook</a></li>
               <li><a href="#" target="_blank" rel="noreferrer" className="hover:text-emerald-700 transition-colors">Threads</a></li>
             </ul>
@@ -641,7 +536,7 @@ export default function HomePage() {
       </footer>
     </div> 
   );
-}     
+}
 
 // ==========================================
 // HELPER COMPONENT UNTUK EFEK ANGKA COUNTER
